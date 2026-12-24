@@ -425,12 +425,12 @@
 }
 
 .process-step {
-  transition: color 200ms ease-out, padding-left 260ms var(--ease-out);
+  transition: color 200ms ease-out, transform 260ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .process-step:hover {
-    padding-left: 8px;
+    transform: translateX(8px);
   }
 }
 
