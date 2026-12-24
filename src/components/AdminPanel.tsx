@@ -11,6 +11,7 @@ import {
   X,
 } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { STATUS_META, UI } from '../data/i18n';
 import {
   CurrencyCode,
@@ -111,11 +112,16 @@ export function AdminPanel({
 
   useEffect(() => {
     if (!selectedLead) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setSelectedLeadId(null);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [selectedLead]);
 
   const notify = (msg: string) => {
@@ -956,11 +962,12 @@ export function AdminPanel({
       </div>
 
       {/* Lead Detail Modal with Immutable Snapshot & Status History */}
-      {selectedLead && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
-          onClick={() => setSelectedLeadId(null)}
-        >
+      {selectedLead &&
+        createPortal(
+          <div
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4"
+            onClick={() => setSelectedLeadId(null)}
+          >
           <div
             role="dialog"
             aria-modal="true"
@@ -1104,9 +1111,10 @@ export function AdminPanel({
                 WhatsApp Reply
               </a>
             </div>
-          </div>
-        </div>
-      )}
+            </div>
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

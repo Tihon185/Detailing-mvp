@@ -101,7 +101,7 @@ export function ProcessFaqSection({
               </p>
               <a
                 href="#contact"
-                className="btn-crimson mt-7 inline-flex min-h-[50px] items-center justify-center rounded-full bg-[#FF1219] px-8 text-xs font-semibold uppercase tracking-[0.08em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                className="btn-primary mt-7 inline-flex min-h-[50px] items-center justify-center rounded-full bg-[#FF1219] px-8 text-xs font-semibold uppercase tracking-[0.08em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               >
                 {c.submit}
               </a>
@@ -153,7 +153,7 @@ export function ProcessFaqSection({
       <section
         ref={contactRef}
         id="contact"
-        className="relative overflow-hidden border-t border-white/[0.06] bg-[#060607] py-20 lg:py-28"
+        className="relative scroll-mt-16 overflow-hidden border-t border-white/[0.06] bg-[#060607] py-20 lg:py-28"
       >
         <img
           src={ASSETS.finale}
@@ -224,7 +224,7 @@ export function ProcessFaqSection({
                   href={buildWhatsAppHref(config.whatsappNumber, `${config.studioName} — Consultation inquiry`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-[#121214]/80 px-5 text-xs font-semibold uppercase tracking-[0.07em] text-white"
+                  className="btn-secondary inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-[#121214]/80 px-5 text-xs font-semibold uppercase tracking-[0.07em] text-white"
                 >
                   <MessageCircle className="h-4 w-4" />
                   WhatsApp
@@ -233,7 +233,7 @@ export function ProcessFaqSection({
                   href={buildTelegramHref(config.telegramHandle, `${config.studioName} — Consultation inquiry`)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="btn-ghost inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-[#121214]/80 px-5 text-xs font-semibold uppercase tracking-[0.07em] text-white"
+                  className="btn-secondary inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/20 bg-[#121214]/80 px-5 text-xs font-semibold uppercase tracking-[0.07em] text-white"
                 >
                   <Send className="h-4 w-4" />
                   Telegram
@@ -336,7 +336,7 @@ export function ProcessFaqSection({
 
                   <button
                     type="submit"
-                    className="btn-crimson inline-flex min-h-[54px] w-full cursor-pointer items-center justify-center rounded-full bg-[#FF1219] px-8 text-xs font-semibold uppercase tracking-[0.1em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="btn-primary inline-flex min-h-[54px] w-full cursor-pointer items-center justify-center rounded-full bg-[#FF1219] px-8 text-xs font-semibold uppercase tracking-[0.1em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                   >
                     {c.submit}
                   </button>

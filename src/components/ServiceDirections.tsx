@@ -1,5 +1,8 @@
 import { ArrowUpRight, Check, Minus, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
+import { INITIAL_STUDIO_CONFIG } from '../data/catalog';
+import { useParallaxVar } from '../hooks/useParallax';
 import { UI } from '../data/i18n';
 import { Language, ServiceCatalogItem, StudioConfig, VehicleClassId } from '../types';
 import { formatMoney } from '../utils/pricingEngine';
@@ -23,16 +26,24 @@ export function ServiceDirections({
   const t = UI[language].services;
   const activeItems = config.services.filter((s) => s.active);
 
+  const sectionRef = useRef<HTMLElement>(null);
+  useParallaxVar(sectionRef);
+
   const [selectedClass, setSelectedClass] = useState<VehicleClassId>('M');
   const [drawerService, setDrawerService] = useState<ServiceCatalogItem | null>(null);
 
   useEffect(() => {
     if (!drawerService) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setDrawerService(null);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [drawerService]);
 
   const formatClassPrice = (service: ServiceCatalogItem, cls: VehicleClassId) => {
@@ -70,12 +81,14 @@ export function ServiceDirections({
 
   return (
     <section
+      ref={sectionRef}
       id="services"
       className="relative scroll-mt-16 overflow-hidden border-t border-white/[0.06] bg-[#060607] py-20 lg:py-24"
     >
       <div
         aria-hidden="true"
         className="crimson-pool right-[-120px] top-24 h-[520px] w-[620px] opacity-60"
+        style={{ transform: 'translate3d(0, calc(var(--p, 0) * 22px), 0)' }}
       />
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
@@ -103,7 +116,7 @@ export function ServiceDirections({
             <div
               role="tablist"
               aria-label="Vehicle body class"
-              className="inline-flex items-center gap-1 rounded-full bg-[#3A0A0D] p-1.5"
+              className="inline-flex items-center gap-1 border-y border-white/15"
             >
               {CLASSES.map((cls) => {
                 const active = selectedClass === cls;
@@ -114,11 +127,7 @@ export function ServiceDirections({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setSelectedClass(cls)}
-                    className={`ui-press min-h-[38px] min-w-[46px] cursor-pointer rounded-full px-3 font-masthead text-xs font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
-                      active
-                        ? 'bg-white text-[#060607]'
-                        : 'text-[#E6C5C7] hover:text-white'
-                    }`}
+                    className={"ui-press relative min-h-[42px] min-w-[46px] cursor-pointer border-b-2 px-3 font-masthead text-sm font-bold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white " + (active ? 'border-[#FF1219] text-white' : 'border-transparent text-[#9FA3A9] hover:text-white')}
                   >
                     {cls}
                   </button>
@@ -131,141 +140,178 @@ export function ServiceDirections({
           </div>
         </div>
 
-        {/* Symmetrical 2-Column Visual Service Card Grid + Solid Signal Crimson CTA Card */}
-        <div className="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:gap-5">
-          {activeItems.map((svc, idx) => (
-            <MotionReveal key={svc.id} delayMs={Math.min(idx * 55, 280)}>
-              <button
-                type="button"
-                onClick={() => setDrawerService(svc)}
-                className="hover-card-img hover-lift ui-press group relative flex h-full min-h-[210px] w-full cursor-pointer flex-col justify-between overflow-hidden rounded-[18px] border border-white/[0.09] bg-[#121214] p-6 text-left sm:min-h-[235px] sm:p-7 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1219]"
-              >
-              {/* Crisp studio photo blended cleanly into the right side */}
-              <div
-                className="pointer-events-none absolute inset-y-0 right-0 w-[62%] overflow-hidden"
-              >
-                <img
-                  src={svc.image}
-                  alt={svc.title[language]}
-                  decoding="async"
-                  loading="lazy"
-                  referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover object-center opacity-85 transition-transform duration-300 ease-out"
-                />
-                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#121214] via-[#121214]/55 to-transparent" />
-                <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#121214]/70 via-transparent to-[#121214]/25" />
-              </div>
+        {/* Editorial service index — imagery leads, details stay in the grid */}
+        <div className="mt-14 border-t border-white/15">
+          {activeItems.map((svc, idx) => {
+            const reverse = idx % 2 === 1;
+            return (
+              <MotionReveal key={svc.id} delayMs={Math.min(idx * 60, 240)}>
+                <button
+                  type="button"
+                  onClick={() => setDrawerService(svc)}
+                  className="service-editorial-row group relative grid w-full grid-cols-1 items-stretch border-b border-white/15 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF1219] lg:grid-cols-12"
+                >
+                  <div className={"service-editorial-media relative min-h-[260px] overflow-hidden bg-[#121214] lg:col-span-7 lg:row-start-1 lg:min-h-[390px] " + (reverse ? 'lg:col-start-6' : 'lg:col-start-1')}>
+                    <div
+                      className="service-parallax-layer absolute inset-[-26px] will-change-transform"
+                      style={{ transform: 'translate3d(0, calc(var(--p, 0) * -24px), 0) scale(1.08)' }}
+                    >
+                      <img
+                        src={svc.image}
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="motion-media h-full w-full object-cover object-center"
+                      />
+                    </div>
+                    <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#060607]/65 via-transparent to-[#060607]/5" />
+                    <span className="absolute bottom-5 left-5 font-mono text-[11px] font-semibold tracking-[0.16em] text-white/85 sm:bottom-7 sm:left-7">
+                      {String(idx + 1).padStart(2, '0')} / {String(activeItems.length).padStart(2, '0')}
+                    </span>
+                    <span className="absolute right-5 top-5 h-10 w-10 border-r border-t border-white/50 transition-colors duration-300 group-hover:border-[#FF1219] sm:right-7 sm:top-7 sm:h-14 sm:w-14" aria-hidden="true" />
+                  </div>
 
-              <div className="relative z-10 max-w-[65%]">
-                <h3 className="font-display text-lg font-semibold uppercase leading-snug tracking-[0.01em] text-white sm:text-xl">
-                  {svc.title[language]}
-                </h3>
-                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-[#A9B0B7]">
-                  {svc.shortDesc[language]}
-                </p>
-              </div>
+                  <div className={"service-editorial-copy flex min-h-[270px] flex-col justify-between px-1 py-7 sm:px-2 sm:py-9 lg:col-span-5 lg:row-start-1 lg:px-9 lg:py-10 " + (reverse ? 'lg:col-start-1' : 'lg:col-start-8')}>
+                    <div>
+                      <div className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-[#FF595E]">
+                        {language === 'ru' ? 'Направление работ' : language === 'pl' ? 'Zakres usługi' : 'Service direction'}
+                      </div>
+                      <h3 className="mt-5 max-w-[13ch] font-masthead text-3xl font-bold uppercase leading-[0.92] tracking-[-0.025em] text-white sm:text-4xl lg:text-[2.8rem]">
+                        {svc.title[language]}
+                      </h3>
+                      <p className="mt-5 max-w-[38ch] text-xs leading-relaxed text-[#A9B0B7] sm:text-sm">
+                        {svc.shortDesc[language]}
+                      </p>
+                    </div>
 
-              <div className="relative z-10 mt-6 flex items-end justify-between gap-4">
-                <span className="inline-flex items-center gap-1.5 border-b border-white/30 pb-0.5 text-xs font-medium text-white transition-colors group-hover:border-[#FF1219] group-hover:text-[#FF595E]">
-                  {t.inspectBtn}
-                  <ArrowUpRight className="h-3.5 w-3.5" />
-                </span>
-                <span className="rounded-full bg-[#060607]/80 px-3.5 py-1.5 font-mono text-xs font-semibold text-[#FF474E] tabular-nums backdrop-blur-sm">
-                  {formatClassPrice(svc, selectedClass)}
-                </span>
-              </div>
-              </button>
-            </MotionReveal>
-          ))}
+                    <div className="mt-9 flex flex-wrap items-end justify-between gap-5 border-t border-white/15 pt-4">
+                      <div>
+                        <div className="font-mono text-[9px] uppercase tracking-[0.14em] text-[#858A91]">
+                          {language === 'ru' ? 'Стоимость · класс' : language === 'pl' ? 'Cena · klasa auta' : 'Price · vehicle class'}
+                        </div>
+                        <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-white">
+                          {formatClassPrice(svc, selectedClass)}
+                        </div>
+                      </div>
+                      <span className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white transition-colors group-hover:text-[#FF595E]">
+                        {t.inspectBtn}
+                        <ArrowUpRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1" />
+                      </span>
+                    </div>
+                  </div>
+                </button>
+              </MotionReveal>
+            );
+          })}
+        </div>
 
-          {/* Solid Signal Crimson CTA slot completing the symmetrical grid */}
-          <button
-            type="button"
-            onClick={onOpenCalculator}
-            className={`ui-press group flex min-h-[180px] cursor-pointer flex-col justify-between rounded-[18px] bg-[#FF1219] p-6 text-left text-white transition-colors hover:bg-[#DC0E15] sm:p-8 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white ${
-              activeItems.length % 2 === 0
-                ? 'md:col-span-2 md:min-h-[156px] md:flex-row md:items-center md:gap-8'
-                : 'sm:min-h-[235px]'
-            }`}
-          >
-            <div className={activeItems.length % 2 === 0 ? 'max-w-[44ch]' : 'max-w-[26ch]'}>
-              <h3 className="font-display text-xl font-semibold uppercase leading-snug tracking-[0.01em] text-white sm:text-2xl">
-                {ctaCardCopy.title}
-              </h3>
-              <p className="mt-2.5 text-xs leading-relaxed text-white/85 sm:text-sm">
-                {ctaCardCopy.sub}
-              </p>
+        <div className="mt-14 grid grid-cols-1 gap-6 border-b border-white/15 pb-10 md:grid-cols-12 md:items-end">
+          <div className="md:col-span-5">
+            <div className="font-mono text-[9px] font-semibold uppercase tracking-[0.18em] text-[#FF595E]">
+              {language === 'ru' ? 'Нужна рекомендация?' : language === 'pl' ? 'Potrzebujesz porady?' : 'Need a recommendation?'}
             </div>
-
-            <div className="mt-6 inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#060607] md:mt-0">
-              <span>{ctaCardCopy.btn}</span>
-              <ArrowUpRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </div>
-          </button>
+            <h3 className="mt-3 max-w-[16ch] font-masthead text-3xl font-bold uppercase leading-[0.95] text-white sm:text-4xl">
+              {ctaCardCopy.title}
+            </h3>
+          </div>
+          <p className="max-w-[42ch] text-sm leading-relaxed text-[#9FA3A9] md:col-span-5">
+            {ctaCardCopy.sub}
+          </p>
+          <div className="md:col-span-2 md:justify-self-end">
+            <button
+              type="button"
+              onClick={onOpenCalculator}
+              className="btn-primary inline-flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-5 rounded-[2px] bg-[#F0161D] px-5 text-[10px] font-bold uppercase tracking-[0.1em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:w-auto"
+            >
+              {ctaCardCopy.btn}
+              <ArrowUpRight className="btn-arrow h-4 w-4" />
+            </button>
+          </div>
         </div>
       </div>
 
-      {/* Slide-Over Service Detail Drawer (preserves 100% of Functional Spec §04) */}
-      {drawerService && (
-        <div
-          className="fixed inset-0 z-50 flex justify-end bg-black/80"
-          onClick={() => setDrawerService(null)}
-        >
+      {/* Slide-Over Service Detail Drawer via Portal so transforms/overflow never clip it */}
+      {drawerService &&
+        createPortal(
           <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="service-drawer-title"
-            className="animate-drawer-enter flex h-full w-full max-w-xl flex-col overflow-y-auto bg-[#F4F2EE] text-[#121418]"
-            onClick={(e) => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex justify-end bg-black/80"
+            onClick={() => setDrawerService(null)}
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#DCDAD3] bg-[#F4F2EE] px-6 py-4">
-              <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#525760]">
-                <span className="redline-rule" aria-hidden="true" />
-                <span>{t.modeLabel[drawerService.pricingMode]}</span>
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="service-drawer-title"
+              className="animate-drawer-enter flex h-[100dvh] w-full max-w-xl flex-col overflow-y-auto bg-[#F4F2EE] text-[#121418] shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <div className="sticky top-0 z-10 flex items-center justify-between border-b border-[#DCDAD3] bg-[#F4F2EE] px-6 py-4">
+                <div className="flex items-center gap-2.5 text-xs font-semibold uppercase tracking-[0.08em] text-[#525760]">
+                  <span className="redline-rule" aria-hidden="true" />
+                  <span>{t.modeLabel[drawerService.pricingMode]}</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setDrawerService(null)}
+                  aria-label={t.close}
+                  className="ui-press flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#DCDAD3] text-[#121418] hover:bg-[#E7E4DD]"
+                >
+                  <X className="h-4 w-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                onClick={() => setDrawerService(null)}
-                aria-label={t.close}
-                className="ui-press flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-[#DCDAD3] text-[#121418] hover:bg-[#E7E4DD]"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            </div>
 
-            <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-[#121214]">
-              <img
-                src={drawerService.image}
-                alt={drawerService.title[language]}
-                referrerPolicy="no-referrer"
-                className="h-full w-full object-cover"
-              />
-            </div>
+              <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-[#121214]">
+                <img
+                  src={drawerService.image}
+                  alt={drawerService.title[language]}
+                  loading="eager"
+                  decoding="async"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    e.currentTarget.onerror = null;
+                    const fallback = INITIAL_STUDIO_CONFIG.services.find(
+                      (s) => s.id === drawerService.id
+                    )?.image;
+                    if (fallback) {
+                      e.currentTarget.src = fallback;
+                    }
+                  }}
+                  className="h-full w-full object-cover"
+                />
+              </div>
 
-            <div className="flex flex-1 flex-col p-6 sm:p-8">
-              <h3
-                id="service-drawer-title"
-                className="font-display text-3xl font-medium tracking-[-0.03em] text-[#121418] sm:text-4xl"
-              >
-                {drawerService.title[language]}
-              </h3>
-              <p className="mt-3 text-sm leading-relaxed text-[#42464E]">
-                {drawerService.shortDesc[language]}
-              </p>
+              <div className="flex flex-1 flex-col p-6 sm:p-8">
+                <h3
+                  id="service-drawer-title"
+                  className="font-display text-3xl font-medium tracking-[-0.03em] text-[#121418] sm:text-4xl"
+                >
+                  {drawerService.title[language]}
+                </h3>
+                <p className="mt-3 text-sm leading-relaxed text-[#42464E]">
+                  {drawerService.shortDesc[language]}
+                </p>
 
-              <div className="mt-6 grid grid-cols-5 gap-2 border-y border-[#DCDAD3] py-4 text-center">
-                {CLASSES.map((cls) => {
-                  const tariff = drawerService.classTariffs[cls];
-                  return (
-                    <div key={cls}>
-                      <div className="font-masthead text-xs font-bold text-[#525760]">{cls}</div>
-                      <div className="mt-1 font-mono text-xs font-semibold text-[#121418] tabular-nums">
-                        {tariff ? formatMoney(tariff.min, config.currency) : '—'}
+                <div className="mt-6 grid grid-cols-5 gap-2 border-y border-[#DCDAD3] py-4 text-center">
+                  {CLASSES.map((cls) => {
+                    const tariff = drawerService.classTariffs[cls];
+                    const label =
+                      drawerService.pricingMode === 'inspection' || !tariff
+                        ? '—'
+                        : drawerService.pricingMode === 'range' && tariff.max > tariff.min
+                          ? `${formatMoney(tariff.min, config.currency)}–${formatMoney(tariff.max, config.currency)}`
+                          : drawerService.pricingMode === 'from'
+                            ? `${t.modeLabel.from.toLowerCase()} ${formatMoney(tariff.min, config.currency)}`
+                            : formatMoney(tariff.min, config.currency);
+                    return (
+                      <div key={cls}>
+                        <div className="font-masthead text-xs font-bold text-[#525760]">{cls}</div>
+                        <div className="mt-1 font-mono text-[10px] font-semibold leading-tight text-[#121418] tabular-nums sm:text-[11px]">
+                          {label}
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
+                    );
+                  })}
+                </div>
 
               <div className="mt-6 space-y-5 text-sm">
                 <div>
@@ -319,16 +365,17 @@ export function ServiceDirections({
                     setDrawerService(null);
                     onStartServiceInCalc(chosen);
                   }}
-                  className="btn-crimson inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FF1219] px-7 text-xs font-semibold uppercase tracking-[0.07em] text-white"
+                  className="btn-primary inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FF1219] px-7 text-xs font-semibold uppercase tracking-[0.07em] text-white"
                 >
                   {t.addToCalc}
                   <ArrowUpRight className="btn-arrow h-4 w-4" />
                 </button>
               </div>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body
+        )}
     </section>
   );
 }

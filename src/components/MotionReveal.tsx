@@ -38,7 +38,7 @@ export function MotionReveal({
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+      { threshold: 0.01, rootMargin: '0px 0px -20px 0px' }
     );
 
     observer.observe(el);
@@ -51,7 +51,7 @@ export function MotionReveal({
       className={`reveal-block ${visible ? 'reveal-visible' : ''} ${className}`}
       style={{
         transitionDelay: visible ? `${delayMs}ms` : '0ms',
-        transform: visible ? 'translateY(0)' : `translateY(${y}px)`,
+        transform: visible ? 'none' : `translateY(${y}px)`,
       }}
     >
       {children}

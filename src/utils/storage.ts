@@ -13,7 +13,35 @@ export function loadStudioConfig(): StudioConfig {
     if (!parsed || !Array.isArray(parsed.services) || !Array.isArray(parsed.vehicleLookup)) {
       return INITIAL_STUDIO_CONFIG;
     }
-    return parsed;
+    const defaultImageById = new Map(
+      INITIAL_STUDIO_CONFIG.services.map((svc) => [svc.id, svc.image])
+    );
+    const services = parsed.services.map((svc) => {
+      const defaultImage = defaultImageById.get(svc.id);
+      const isStaleLocalAsset =
+        !svc.image ||
+        svc.image.includes('/src/assets/images/') ||
+        svc.image.endsWith('.jpg');
+      return defaultImage && isStaleLocalAsset ? { ...svc, image: defaultImage } : svc;
+    });
+    return {
+      ...INITIAL_STUDIO_CONFIG,
+      ...parsed,
+      services,
+      vehicleClasses: Array.isArray(parsed.vehicleClasses)
+        ? parsed.vehicleClasses
+        : INITIAL_STUDIO_CONFIG.vehicleClasses,
+      addons: Array.isArray(parsed.addons)
+        ? parsed.addons
+        : INITIAL_STUDIO_CONFIG.addons,
+      conditionRules: Array.isArray(parsed.conditionRules)
+        ? parsed.conditionRules
+        : INITIAL_STUDIO_CONFIG.conditionRules,
+      integrations: {
+        ...INITIAL_STUDIO_CONFIG.integrations,
+        ...(parsed.integrations ?? {}),
+      },
+    };
   } catch {
     return INITIAL_STUDIO_CONFIG;
   }

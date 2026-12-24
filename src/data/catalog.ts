@@ -1,3 +1,19 @@
+import caseAfterMirrorImg from '../assets/images/case_after_mirror_1798095654015.webp';
+import caseBeforeSwirlsImg from '../assets/images/case_before_swirls_1798095632943.webp';
+import caseCeramicBeforeImg from '../assets/images/case_ceramic_before_1798097257661.webp';
+import caseInteriorBeforeImg from '../assets/images/case_interior_before_1798097257829.webp';
+import casePpfAfterImg from '../assets/images/case_ppf_after_1798097259393.webp';
+import casePpfBeforeImg from '../assets/images/case_ppf_before_1798097280899.webp';
+import ctaStudioFinaleImg from '../assets/images/cta_studio_finale_1797942899772.webp';
+import heroCenterCarImg from '../assets/images/hero_center_car_1798095630499.webp';
+import showcaseCeramicHydroImg from '../assets/images/showcase_ceramic_hydro_1797942896909.webp';
+import showcaseInteriorAlcantaraImg from '../assets/images/showcase_interior_alcantara_1797942898335.webp';
+import svcCeramicApplyImg from '../assets/images/svc_ceramic_apply_1798095633204.webp';
+import svcComplexPrepImg from '../assets/images/svc_complex_prep_1798095654092.webp';
+import svcInteriorCleanImg from '../assets/images/svc_interior_clean_1798095632396.webp';
+import svcPaintPolishImg from '../assets/images/svc_paint_polish_1798095632743.webp';
+import svcPpfInstallImg from '../assets/images/svc_ppf_install_1798095633027.webp';
+import svcWheelsGlassImg from '../assets/images/svc_wheels_glass_1798095632835.webp';
 import {
   FaqItem,
   IntegrationLogEntry,
@@ -8,22 +24,22 @@ import {
 } from '../types';
 
 export const ASSETS = {
-  hero: '/src/assets/images/hero_center_car_1798095630499.jpg',
-  ppf: '/src/assets/images/svc_ppf_install_1798095633027.jpg',
-  ceramic: '/src/assets/images/svc_ceramic_apply_1798095633204.jpg',
-  correction: '/src/assets/images/svc_paint_polish_1798095632743.jpg',
-  interior: '/src/assets/images/svc_interior_clean_1798095632396.jpg',
-  complex: '/src/assets/images/svc_complex_prep_1798095654092.jpg',
-  wheels: '/src/assets/images/svc_wheels_glass_1798095632835.jpg',
-  beforeSwirls: '/src/assets/images/case_before_swirls_1798095632943.jpg',
-  afterMirror: '/src/assets/images/case_after_mirror_1798095654015.jpg',
-  ppfBefore: '/src/assets/images/case_ppf_before_1798097280899.jpg',
-  ppfAfter: '/src/assets/images/case_ppf_after_1798097259393.jpg',
-  ceramicBefore: '/src/assets/images/case_ceramic_before_1798097257661.jpg',
-  ceramicAfter: '/src/assets/images/showcase_ceramic_hydro_1797942896909.jpg',
-  interiorBefore: '/src/assets/images/case_interior_before_1798097257829.jpg',
-  interiorAfter: '/src/assets/images/showcase_interior_alcantara_1797942898335.jpg',
-  finale: '/src/assets/images/cta_studio_finale_1797942899772.jpg',
+  hero: heroCenterCarImg,
+  ppf: svcPpfInstallImg,
+  ceramic: svcCeramicApplyImg,
+  correction: svcPaintPolishImg,
+  interior: svcInteriorCleanImg,
+  complex: svcComplexPrepImg,
+  wheels: svcWheelsGlassImg,
+  beforeSwirls: caseBeforeSwirlsImg,
+  afterMirror: caseAfterMirrorImg,
+  ppfBefore: casePpfBeforeImg,
+  ppfAfter: casePpfAfterImg,
+  ceramicBefore: caseCeramicBeforeImg,
+  ceramicAfter: showcaseCeramicHydroImg,
+  interiorBefore: caseInteriorBeforeImg,
+  interiorAfter: showcaseInteriorAlcantaraImg,
+  finale: ctaStudioFinaleImg,
 };
 
 export const DEFAULT_VEHICLE_LOOKUP: VehicleLookupEntry[] = [

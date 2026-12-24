@@ -1,6 +1,5 @@
 import { X } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { AdminPanel } from './components/AdminPanel';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { CalculatorStudio } from './components/CalculatorStudio';
 import { CasesGallery } from './components/CasesGallery';
 import { Footer } from './components/Footer';
@@ -31,6 +30,10 @@ import {
   saveLeads,
   saveStudioConfig,
 } from './utils/storage';
+
+const AdminPanel = lazy(() =>
+  import('./components/AdminPanel').then((m) => ({ default: m.AdminPanel }))
+);
 
 function detectInitialRoute(): AppView {
   if (typeof window === 'undefined') return 'storefront';
@@ -94,11 +97,16 @@ export default function App() {
 
   useEffect(() => {
     if (!privacyOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') setPrivacyOpen(false);
     };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKey);
+    };
   }, [privacyOpen]);
 
   const scrollToSection = (sectionId?: string) => {
@@ -279,20 +287,22 @@ export default function App() {
         </div>
 
         <main className="animate-view-enter">
-          <AdminPanel
-            config={config}
-            leads={leads}
-            logs={logs}
-            language={language}
-            onChangeLanguage={setLanguage}
-            onUpdateLeadStatus={handleUpdateLeadStatus}
-            onUpdateLeadNote={handleUpdateLeadNote}
-            onDeleteLead={handleDeleteLead}
-            onRetrySync={handleRetrySync}
-            onSaveConfig={handleSaveConfig}
-            onResetDemo={handleResetDemo}
-            onBackToSite={() => returnToStorefront('calculator')}
-          />
+          <Suspense fallback={<div className="min-h-[calc(100vh-3.5rem)] bg-[#060607]" />}>
+            <AdminPanel
+              config={config}
+              leads={leads}
+              logs={logs}
+              language={language}
+              onChangeLanguage={setLanguage}
+              onUpdateLeadStatus={handleUpdateLeadStatus}
+              onUpdateLeadNote={handleUpdateLeadNote}
+              onDeleteLead={handleDeleteLead}
+              onRetrySync={handleRetrySync}
+              onSaveConfig={handleSaveConfig}
+              onResetDemo={handleResetDemo}
+              onBackToSite={() => returnToStorefront('calculator')}
+            />
+          </Suspense>
         </main>
       </div>
     );
@@ -317,6 +327,10 @@ export default function App() {
           onViewServices={() => scrollToSection('services')}
         />
         <PositioningBand config={config} language={language} />
+        <CasesGallery
+          language={language}
+          onPreloadService={handlePreloadServiceById}
+        />
         <ServiceDirections
           config={config}
           language={language}
@@ -337,10 +351,6 @@ export default function App() {
           onCreateLead={handleCreateLead}
           onOpenAdmin={openAdminRoute}
           onOpenPrivacy={() => setPrivacyOpen(true)}
-        />
-        <CasesGallery
-          language={language}
-          onPreloadService={handlePreloadServiceById}
         />
         <ProcessFaqSection
           config={config}

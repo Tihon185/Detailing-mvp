@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-masthead: "Unbounded", "Onest", system-ui, sans-serif;
-  --font-display: "Onest", "Manrope", system-ui, sans-serif;
-  --font-sans: "Manrope", "Onest", system-ui, sans-serif;
+  --font-masthead: "Barlow Condensed", "Manrope", sans-serif;
+  --font-display: "Manrope", sans-serif;
+  --font-sans: "Manrope", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --color-carbon: #060607;
   --color-graphite: #121214;
@@ -74,16 +74,40 @@
   transform: scale(0.975);
 }
 
-/* Signature diagonal light-sweep hover for primary crimson pill CTAs (GPU-only) */
+/* Shared REDLINE action system: consistent geometry across every CTA */
+.btn-primary,
 .btn-crimson {
   position: relative;
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0 24px;
   overflow: hidden;
   isolation: isolate;
+  border: 1px solid #F0161D;
+  border-radius: 2px;
+  background: #F0161D;
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
   transition:
     transform 220ms var(--ease-out),
-    background-color 200ms var(--ease-out);
+    background-color 200ms var(--ease-out),
+    border-color 200ms var(--ease-out),
+    color 200ms var(--ease-out);
 }
 
+.btn-primary::before,
 .btn-crimson::before {
   content: "";
   position: absolute;
@@ -99,60 +123,108 @@
   transition: transform 520ms var(--ease-out);
 }
 
-.btn-crimson .btn-arrow {
+.btn-primary .btn-arrow,
+.btn-crimson .btn-arrow,
+.btn-secondary .btn-arrow,
+.btn-ghost .btn-arrow {
+  flex: 0 0 auto;
   transition: transform 240ms var(--ease-out);
 }
 
-@media (hover: hover) and (pointer: fine) {
-  .btn-crimson:hover {
-    transform: translateY(-2px);
-    background-color: #DC0E15;
-  }
-  .btn-crimson:hover::before {
-    transform: translateX(115%);
-  }
-  .btn-crimson:hover .btn-arrow {
-    transform: translate(2px, -2px);
-  }
-}
-
-.btn-crimson:active {
-  transform: translateY(0) scale(0.975);
-}
-
-/* Sleek secondary outline pill button with sliding fill reveal */
+.btn-secondary,
 .btn-ghost {
   position: relative;
+  display: inline-flex;
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0 24px;
   overflow: hidden;
   isolation: isolate;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 2px;
+  background: rgba(18, 18, 20, 0.72);
+  color: #FFFFFF;
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.12em;
+  text-align: center;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
   transition:
     transform 220ms var(--ease-out),
-    border-color 200ms var(--ease-out),
-    color 200ms var(--ease-out);
+    background-color 220ms var(--ease-out),
+    border-color 220ms var(--ease-out),
+    color 220ms var(--ease-out);
 }
 
+.btn-secondary::before,
 .btn-ghost::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.09);
   transform: translateY(100%);
   transition: transform 260ms var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover,
+  .btn-crimson:hover {
+    transform: translateY(-2px);
+    border-color: #DC0E15;
+    background: #DC0E15;
+  }
+  .btn-primary:hover::before,
+  .btn-crimson:hover::before {
+    transform: translateX(115%);
+  }
+  .btn-secondary:hover,
   .btn-ghost:hover {
     transform: translateY(-2px);
-    border-color: rgba(255, 255, 255, 0.55);
+    border-color: rgba(255, 255, 255, 0.72);
+    background-color: rgba(255, 255, 255, 0.045);
   }
+  .btn-secondary:hover::before,
   .btn-ghost:hover::before {
     transform: translateY(0);
   }
+  .btn-primary:hover .btn-arrow,
+  .btn-crimson:hover .btn-arrow,
+  .btn-secondary:hover .btn-arrow,
+  .btn-ghost:hover .btn-arrow {
+    transform: translate(2px, -2px);
+  }
 }
 
+.btn-primary:active,
+.btn-crimson:active,
+.btn-secondary:active,
 .btn-ghost:active {
-  transform: translateY(0) scale(0.975);
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-primary:disabled,
+.btn-crimson:disabled,
+.btn-secondary:disabled,
+.btn-ghost:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+  transform: none;
+}
+
+.btn-primary:focus-visible,
+.btn-crimson:focus-visible,
+.btn-secondary:focus-visible,
+.btn-ghost:focus-visible {
+  outline: 2px solid #FFFFFF;
+  outline-offset: 3px;
 }
 
 @keyframes hero-enter {
@@ -185,12 +257,12 @@
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: none;
   }
 }
 
 .animate-panel-enter {
-  animation: panel-enter 220ms var(--ease-out) both;
+  animation: panel-enter 220ms var(--ease-out) backwards;
 }
 
 @keyframes drawer-enter {
@@ -200,12 +272,12 @@
   }
   to {
     opacity: 1;
-    transform: translateX(0);
+    transform: none;
   }
 }
 
 .animate-drawer-enter {
-  animation: drawer-enter 240ms var(--ease-out) both;
+  animation: drawer-enter 240ms var(--ease-out) backwards;
 }
 
 @keyframes view-enter {
@@ -215,12 +287,12 @@
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
 .animate-view-enter {
-  animation: view-enter 200ms var(--ease-out) both;
+  animation: view-enter 200ms var(--ease-out) backwards;
 }
 
 /* Neutral seamless hero backdrop settle on initial load */
@@ -341,6 +413,241 @@
     transform: none !important;
   }
   .btn-crimson::before,
+  .btn-ghost::before {
+    display: none !important;
+  }
+}
+
+
+/* ─── REDLINE editorial art direction ───────────────────────────────────── */
+
+.hero-visual-image {
+  animation: hero-photo-in 1300ms var(--ease-out) both;
+}
+
+.hero-visual-shade {
+  background:
+    linear-gradient(90deg, #060607 0%, rgba(6, 6, 7, 0.96) 21%, rgba(6, 6, 7, 0.72) 43%, rgba(6, 6, 7, 0.12) 76%, rgba(6, 6, 7, 0.12) 100%),
+    linear-gradient(0deg, #060607 0%, rgba(6, 6, 7, 0.35) 22%, transparent 58%);
+}
+
+.hero-visual-redline {
+  background:
+    radial-gradient(ellipse 42% 42% at 73% 80%, rgba(174, 12, 19, 0.22), transparent 72%),
+    linear-gradient(180deg, rgba(6, 6, 7, 0.18), transparent 24%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.hero-title {
+  animation: hero-title-in 920ms var(--ease-out) 120ms both;
+}
+
+.hero-copy-enter {
+  animation: hero-copy-in 720ms var(--ease-out) 260ms both;
+}
+
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.38);
+  transition: color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.editorial-link:hover {
+  color: #FF666B;
+  border-color: #F0161D;
+}
+
+.scroll-cue-arrow {
+  animation: scroll-cue-drift 1500ms var(--ease-out) infinite;
+}
+
+.approach-image-frame {
+  isolation: isolate;
+}
+
+.motion-media {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.035);
+  transition:
+    clip-path 900ms var(--ease-out),
+    transform 1200ms var(--ease-out);
+}
+
+.reveal-block.reveal-visible .motion-media {
+  clip-path: inset(0);
+  transform: scale(1);
+}
+
+.service-editorial-row {
+  transition: color 180ms ease-out;
+}
+
+.service-editorial-media img {
+  transition: transform 1100ms var(--ease-out), filter 600ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-editorial-row:hover .service-editorial-media img {
+    transform: scale(1.045);
+    filter: saturate(1.06);
+  }
+}
+
+.process-step {
+  transition: color 200ms ease-out, transform 260ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .process-step:hover {
+    transform: translateX(8px);
+  }
+}
+
+.process-stage-image {
+  animation: process-image-in 700ms var(--ease-out) both;
+}
+
+@keyframes hero-photo-in {
+  from {
+    opacity: 0.2;
+    transform: scale(1.075);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-title-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll-cue-drift {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes process-image-in {
+  from {
+    opacity: 0.35;
+    clip-path: inset(0 0 0 7%);
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-visual-shade {
+    background:
+      linear-gradient(90deg, rgba(6, 6, 7, 0.8), rgba(6, 6, 7, 0.22)),
+      linear-gradient(0deg, #060607 0%, rgba(6, 6, 7, 0.72) 34%, rgba(6, 6, 7, 0.12) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual-image,
+  .hero-title,
+  .hero-copy-enter,
+  .scroll-cue-arrow,
+  .process-stage-image {
+    animation: none !important;
+  }
+  .motion-media {
+    clip-path: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .service-editorial-media img {
+    transition: none !important;
+  }
+  .process-step {
+    transition: none !important;
+  }
+}
+
+
+/* Scroll-linked parallax layers. The shared hook updates --p once per frame. */
+.parallax-photo-layer,
+.service-parallax-layer,
+.process-parallax-layer {
+  transition: transform 100ms linear;
+  will-change: transform;
+}
+
+.case-parallax-image {
+  will-change: transform;
+  transition: transform 100ms linear;
+}
+
+@media (max-width: 767px) {
+  .parallax-photo-layer,
+  .service-parallax-layer,
+  .process-parallax-layer {
+    transition-duration: 80ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-photo-layer,
+  .service-parallax-layer,
+  .process-parallax-layer,
+  .case-parallax-image {
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-crimson,
+  .btn-secondary,
+  .btn-ghost {
+    transition: none !important;
+  }
+  .btn-primary:hover,
+  .btn-primary:active,
+  .btn-crimson:hover,
+  .btn-crimson:active,
+  .btn-secondary:hover,
+  .btn-secondary:active,
+  .btn-ghost:hover,
+  .btn-ghost:active {
+    transform: none !important;
+  }
+  .btn-primary::before,
+  .btn-crimson::before,
+  .btn-secondary::before,
   .btn-ghost::before {
     display: none !important;
   }
