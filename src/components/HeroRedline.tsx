@@ -125,7 +125,7 @@ export function HeroRedline({
           </span>
           <span className="flex items-center gap-3 font-mono text-[9px] uppercase tracking-[0.15em] text-white/65">
             {language === 'ru' ? 'Листайте ниже' : language === 'pl' ? 'Przewiń niżej' : 'Scroll to explore'}
-            <ArrowDown className="h-3.5 w-3.5 animate-bounce" />
+            <ArrowDown className="h-3.5 w-3.5 scroll-cue-arrow" />
           </span>
         </div>
       </div>
