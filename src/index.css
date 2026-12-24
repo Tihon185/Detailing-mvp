@@ -1,9 +1,9 @@
 @import "tailwindcss";
 
 @theme {
-  --font-masthead: "Unbounded", "Onest", system-ui, sans-serif;
-  --font-display: "Onest", "Manrope", system-ui, sans-serif;
-  --font-sans: "Manrope", "Onest", system-ui, sans-serif;
+  --font-masthead: "Barlow Condensed", "Manrope", sans-serif;
+  --font-display: "Manrope", sans-serif;
+  --font-sans: "Manrope", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   --color-carbon: #060607;
   --color-graphite: #121214;
@@ -343,5 +343,182 @@
   .btn-crimson::before,
   .btn-ghost::before {
     display: none !important;
+  }
+}
+
+
+/* ─── REDLINE editorial art direction ───────────────────────────────────── */
+
+.hero-visual-image {
+  animation: hero-photo-in 1300ms var(--ease-out) both;
+}
+
+.hero-visual-shade {
+  background:
+    linear-gradient(90deg, #060607 0%, rgba(6, 6, 7, 0.96) 21%, rgba(6, 6, 7, 0.72) 43%, rgba(6, 6, 7, 0.12) 76%, rgba(6, 6, 7, 0.12) 100%),
+    linear-gradient(0deg, #060607 0%, rgba(6, 6, 7, 0.35) 22%, transparent 58%);
+}
+
+.hero-visual-redline {
+  background:
+    radial-gradient(ellipse 42% 42% at 73% 80%, rgba(174, 12, 19, 0.22), transparent 72%),
+    linear-gradient(180deg, rgba(6, 6, 7, 0.18), transparent 24%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+}
+
+.hero-title {
+  animation: hero-title-in 920ms var(--ease-out) 120ms both;
+}
+
+.hero-copy-enter {
+  animation: hero-copy-in 720ms var(--ease-out) 260ms both;
+}
+
+.editorial-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.38);
+  transition: color 180ms ease-out, border-color 180ms ease-out;
+}
+
+.editorial-link:hover {
+  color: #FF666B;
+  border-color: #F0161D;
+}
+
+.scroll-cue-arrow {
+  animation: scroll-cue-drift 1500ms var(--ease-out) infinite;
+}
+
+.approach-image-frame {
+  isolation: isolate;
+}
+
+.motion-media {
+  clip-path: inset(0 0 100% 0);
+  transform: scale(1.035);
+  transition:
+    clip-path 900ms var(--ease-out),
+    transform 1200ms var(--ease-out);
+}
+
+.reveal-block.reveal-visible .motion-media {
+  clip-path: inset(0);
+  transform: scale(1);
+}
+
+.service-editorial-row {
+  transition: color 180ms ease-out;
+}
+
+.service-editorial-media img {
+  transition: transform 1100ms var(--ease-out), filter 600ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .service-editorial-row:hover .service-editorial-media img {
+    transform: scale(1.045);
+    filter: saturate(1.06);
+  }
+}
+
+.process-step {
+  transition: color 200ms ease-out, padding-left 260ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .process-step:hover {
+    padding-left: 8px;
+  }
+}
+
+.process-stage-image {
+  animation: process-image-in 700ms var(--ease-out) both;
+}
+
+@keyframes hero-photo-in {
+  from {
+    opacity: 0.2;
+    transform: scale(1.075);
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-title-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes scroll-cue-drift {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes process-image-in {
+  from {
+    opacity: 0.35;
+    clip-path: inset(0 0 0 7%);
+    transform: scale(1.025);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0);
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 767px) {
+  .hero-visual-shade {
+    background:
+      linear-gradient(90deg, rgba(6, 6, 7, 0.8), rgba(6, 6, 7, 0.22)),
+      linear-gradient(0deg, #060607 0%, rgba(6, 6, 7, 0.72) 34%, rgba(6, 6, 7, 0.12) 100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-visual-image,
+  .hero-title,
+  .hero-copy-enter,
+  .scroll-cue-arrow,
+  .process-stage-image {
+    animation: none !important;
+  }
+  .motion-media {
+    clip-path: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .service-editorial-media img {
+    transition: none !important;
+  }
+  .process-step {
+    transition: none !important;
   }
 }
