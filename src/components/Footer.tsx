@@ -38,7 +38,7 @@ export function Footer({
             <button
               type="button"
               onClick={() => onScrollToSection('calculator')}
-              className="btn-crimson mt-6 inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full bg-[#FF1219] px-7 text-xs font-semibold uppercase tracking-[0.08em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="btn-primary mt-6 inline-flex min-h-[48px] cursor-pointer items-center justify-center rounded-full bg-[#FF1219] px-7 text-xs font-semibold uppercase tracking-[0.08em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               {t.nav.calculator}
             </button>
