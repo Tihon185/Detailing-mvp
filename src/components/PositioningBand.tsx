@@ -1,4 +1,6 @@
+import { useRef } from 'react';
 import { ASSETS } from '../data/catalog';
+import { useParallaxVar } from '../hooks/useParallax';
 import { UI } from '../data/i18n';
 import { Language, StudioConfig } from '../types';
 import { MotionReveal } from './MotionReveal';
@@ -10,9 +12,11 @@ interface PositioningBandProps {
 
 export function PositioningBand({ config, language }: PositioningBandProps) {
   const t = UI[language].positioning;
+  const sectionRef = useRef<HTMLElement>(null);
+  useParallaxVar(sectionRef);
 
   return (
-    <section className="relative overflow-hidden bg-[#EAE8E2] py-20 text-[#171719] sm:py-24 lg:py-32">
+    <section ref={sectionRef} className="relative overflow-hidden bg-[#EAE8E2] py-20 text-[#171719] sm:py-24 lg:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center lg:gap-12">
           <div className="relative z-10 lg:col-span-5">
@@ -51,13 +55,18 @@ export function PositioningBand({ config, language }: PositioningBandProps) {
 
           <MotionReveal delayMs={100} className="relative lg:col-span-7">
             <div className="approach-image-frame relative min-h-[360px] overflow-hidden sm:min-h-[470px] lg:min-h-[590px]">
-              <img
-                src={ASSETS.correction}
-                alt={language === 'ru' ? 'Мастер выполняет коррекцию лакокрасочного покрытия' : language === 'pl' ? 'Detailer wykonuje korektę lakieru' : 'Detailer performing paint correction'}
-                decoding="async"
-                loading="lazy"
-                className="motion-media absolute inset-0 h-full w-full object-cover object-[53%_center]"
-              />
+              <div
+                className="parallax-photo-layer absolute inset-[-28px] will-change-transform"
+                style={{ transform: 'translate3d(0, calc(var(--p, 0) * -26px), 0) scale(1.08)' }}
+              >
+                <img
+                  src={ASSETS.correction}
+                  alt={language === 'ru' ? 'Мастер выполняет коррекцию лакокрасочного покрытия' : language === 'pl' ? 'Detailer wykonuje korektę lakieru' : 'Detailer performing paint correction'}
+                  decoding="async"
+                  loading="lazy"
+                  className="motion-media h-full w-full object-cover object-[53%_center]"
+                />
+              </div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#090A0B]/75 via-transparent to-[#090A0B]/5" />
               <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-5 sm:bottom-7 sm:left-7 sm:right-7">
                 <div>
