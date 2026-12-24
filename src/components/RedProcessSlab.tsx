@@ -1,5 +1,6 @@
 import { ChevronRight } from 'lucide-react';
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { useParallaxVar } from '../hooks/useParallax';
 import { ASSETS } from '../data/catalog';
 import { UI } from '../data/i18n';
 import { Language } from '../types';
@@ -19,11 +20,13 @@ const STAGE_IMAGES = [
 
 export function RedProcessSlab({ language }: RedProcessSlabProps) {
   const p = UI[language].process;
+  const sectionRef = useRef<HTMLElement>(null);
+  useParallaxVar(sectionRef);
   const [activeIndex, setActiveIndex] = useState(0);
   const activeStep = p.steps[activeIndex];
 
   return (
-    <section className="relative overflow-hidden bg-[#121315] py-20 text-white sm:py-24 lg:py-32">
+    <section ref={sectionRef} className="relative overflow-hidden bg-[#121315] py-20 text-white sm:py-24 lg:py-32">
       <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-12">
         <MotionReveal>
           <div className="grid grid-cols-1 gap-7 border-b border-white/15 pb-8 lg:grid-cols-12 lg:items-end lg:pb-10">
@@ -85,14 +88,19 @@ export function RedProcessSlab({ language }: RedProcessSlabProps) {
 
           <MotionReveal delayMs={80} className="relative lg:col-span-8">
             <div className="process-image-stage relative min-h-[390px] overflow-hidden bg-[#080809] sm:min-h-[500px] lg:min-h-[620px]">
-              <img
-                key={activeIndex}
-                src={STAGE_IMAGES[activeIndex] ?? ASSETS.complex}
-                alt={activeStep.title}
-                decoding="async"
-                loading="lazy"
-                className="process-stage-image absolute inset-0 h-full w-full object-cover object-center"
-              />
+              <div
+                className="process-parallax-layer absolute inset-[-30px] will-change-transform"
+                style={{ transform: 'translate3d(0, calc(var(--p, 0) * -26px), 0) scale(1.08)' }}
+              >
+                <img
+                  key={activeIndex}
+                  src={STAGE_IMAGES[activeIndex] ?? ASSETS.complex}
+                  alt={activeStep.title}
+                  decoding="async"
+                  loading="lazy"
+                  className="process-stage-image absolute inset-0 h-full w-full object-cover object-center"
+                />
+              </div>
               <div className="absolute inset-0 bg-gradient-to-t from-[#060607]/85 via-[#060607]/10 to-[#060607]/5" />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-5 p-5 sm:p-8 lg:p-10">
                 <div>
