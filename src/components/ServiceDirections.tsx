@@ -145,7 +145,7 @@ export function ServiceDirections({
                       decoding="async"
                       loading="lazy"
                       referrerPolicy="no-referrer"
-                      className="motion-media h-full w-full object-cover object-center"
+                      className="motion-media absolute inset-0 h-full w-full object-cover object-center"
                     />
                     <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#060607]/65 via-transparent to-[#060607]/5" />
                     <span className="absolute bottom-5 left-5 font-mono text-[11px] font-semibold tracking-[0.16em] text-white/85 sm:bottom-7 sm:left-7">
