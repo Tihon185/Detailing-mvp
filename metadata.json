@@ -1,0 +1,6 @@
+{
+  "name": "TWins Detailing — Instant Quote & Studio MVP",
+  "description": "Interactive PPF, ceramic coating, and detailing quote calculator with live studio owner leads and pricing panel for European automotive studios.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
