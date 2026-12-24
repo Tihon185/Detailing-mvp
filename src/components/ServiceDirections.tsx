@@ -1,5 +1,6 @@
 import { ArrowUpRight, Check, Minus, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { useParallaxVar } from '../hooks/useParallax';
 import { UI } from '../data/i18n';
 import { Language, ServiceCatalogItem, StudioConfig, VehicleClassId } from '../types';
 import { formatMoney } from '../utils/pricingEngine';
@@ -22,6 +23,9 @@ export function ServiceDirections({
 }: ServiceDirectionsProps) {
   const t = UI[language].services;
   const activeItems = config.services.filter((s) => s.active);
+
+  const sectionRef = useRef<HTMLElement>(null);
+  useParallaxVar(sectionRef);
 
   const [selectedClass, setSelectedClass] = useState<VehicleClassId>('M');
   const [drawerService, setDrawerService] = useState<ServiceCatalogItem | null>(null);
@@ -70,6 +74,7 @@ export function ServiceDirections({
 
   return (
     <section
+      ref={sectionRef}
       id="services"
       className="relative scroll-mt-16 overflow-hidden border-t border-white/[0.06] bg-[#060607] py-20 lg:py-24"
     >
