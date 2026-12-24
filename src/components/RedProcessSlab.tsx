@@ -10,11 +10,11 @@ interface RedProcessSlabProps {
 }
 
 const STAGE_IMAGES = [
+  ASSETS.hero,
   ASSETS.correction,
-  ASSETS.ppf,
-  ASSETS.ceramic,
-  ASSETS.interior,
   ASSETS.complex,
+  ASSETS.ppf,
+  ASSETS.finale,
 ];
 
 export function RedProcessSlab({ language }: RedProcessSlabProps) {
