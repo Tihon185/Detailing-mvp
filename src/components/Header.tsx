@@ -1,4 +1,4 @@
-import { Menu, X } from 'lucide-react';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { UI } from '../data/i18n';
 import { Language } from '../types';
@@ -87,15 +87,16 @@ export function Header({
           <button
             type="button"
             onClick={() => go('calculator')}
-            className="btn-crimson hidden sm:inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-full bg-[#FF1219] px-6 py-2 text-[11px] font-semibold uppercase tracking-[0.08em] text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="btn-crimson hidden sm:inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-3 rounded-[2px] bg-[#F0161D] px-5 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             {t.cta}
+            <ArrowUpRight className="btn-arrow h-3.5 w-3.5" />
           </button>
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-white/20 text-white lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1219]"
+            className="inline-flex h-11 w-11 cursor-pointer items-center justify-center border border-white/20 text-white lg:hidden focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1219]"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -123,9 +124,10 @@ export function Header({
             <button
               type="button"
               onClick={() => go('calculator')}
-              className="btn-crimson mt-2 inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#FF1219] px-5 text-xs font-semibold uppercase tracking-[0.07em] text-white"
+              className="btn-crimson mt-2 inline-flex min-h-[46px] items-center justify-between gap-3 bg-[#F0161D] px-5 text-[10px] font-bold uppercase tracking-[0.12em] text-white"
             >
               {t.cta}
+              <ArrowUpRight className="btn-arrow h-4 w-4" />
             </button>
           </div>
         </div>
