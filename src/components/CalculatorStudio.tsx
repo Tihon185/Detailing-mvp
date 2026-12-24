@@ -566,7 +566,7 @@ export function CalculatorStudio({
                       href={buildWhatsAppHref(config.whatsappNumber, summaryText)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-crimson inline-flex min-h-[48px] items-center gap-2 rounded-sm bg-[#FF1219] px-5 text-xs font-semibold uppercase tracking-[0.06em] text-white"
+                      className="btn-primary inline-flex min-h-[48px] items-center gap-2 rounded-sm bg-[#FF1219] px-5 text-xs font-semibold uppercase tracking-[0.06em] text-white"
                     >
                       <MessageCircle className="h-4 w-4" />
                       {t.sendWa}
@@ -575,7 +575,7 @@ export function CalculatorStudio({
                       href={buildTelegramHref(config.telegramHandle, summaryText)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="btn-ghost inline-flex min-h-[48px] items-center gap-2 rounded-sm border border-white/20 px-5 text-xs font-semibold uppercase tracking-[0.06em] text-white"
+                      className="btn-secondary inline-flex min-h-[48px] items-center gap-2 rounded-sm border border-white/20 px-5 text-xs font-semibold uppercase tracking-[0.06em] text-white"
                     >
                       <Send className="h-4 w-4" />
                       {t.sendTg}
@@ -1236,7 +1236,7 @@ export function CalculatorStudio({
                         <button
                           type="button"
                           onClick={() => setStep(goal === 'unsure' ? 0 : 3)}
-                          className="btn-ghost inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full border border-white/20 px-5 text-xs font-semibold uppercase tracking-[0.06em] text-white"
+                          className="btn-secondary inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full border border-white/20 px-5 text-xs font-semibold uppercase tracking-[0.06em] text-white"
                         >
                           <ArrowLeft className="h-4 w-4" />
                           {t.back}
@@ -1244,7 +1244,7 @@ export function CalculatorStudio({
                         <button
                           type="submit"
                           disabled={submitting}
-                          className="btn-crimson inline-flex min-h-[52px] flex-1 cursor-pointer items-center justify-center rounded-full bg-[#FF1219] px-8 text-xs font-semibold uppercase tracking-[0.08em] text-white disabled:opacity-60 sm:flex-none"
+                          className="btn-primary inline-flex min-h-[52px] flex-1 cursor-pointer items-center justify-center rounded-full bg-[#FF1219] px-8 text-xs font-semibold uppercase tracking-[0.08em] text-white disabled:opacity-60 sm:flex-none"
                         >
                           {submitting ? t.submitting : t.submitBtn}
                         </button>
@@ -1259,7 +1259,7 @@ export function CalculatorStudio({
                         type="button"
                         disabled={step === 0}
                         onClick={() => setStep((s) => Math.max(0, s - 1))}
-                        className="btn-ghost inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full border border-white/20 px-5 text-xs font-semibold uppercase tracking-[0.06em] text-white disabled:cursor-not-allowed disabled:opacity-30"
+                        className="btn-secondary inline-flex min-h-[46px] cursor-pointer items-center gap-2 rounded-full border border-white/20 px-5 text-xs font-semibold uppercase tracking-[0.06em] text-white disabled:cursor-not-allowed disabled:opacity-30"
                       >
                         <ArrowLeft className="h-4 w-4" />
                         {t.back}
@@ -1268,7 +1268,7 @@ export function CalculatorStudio({
                       <button
                         type="button"
                         onClick={() => setStep((s) => Math.min(4, s + 1))}
-                        className="btn-crimson inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full bg-[#FF1219] px-7 text-xs font-semibold uppercase tracking-[0.08em] text-white"
+                        className="btn-primary inline-flex min-h-[48px] cursor-pointer items-center gap-2 rounded-full bg-[#FF1219] px-7 text-xs font-semibold uppercase tracking-[0.08em] text-white"
                       >
                         {t.next}
                         <ArrowRight className="h-4 w-4" />
