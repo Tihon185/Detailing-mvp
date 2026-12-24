@@ -1,7 +1,7 @@
 import { ArrowUpRight, Check, Minus, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { INITIAL_STUDIO_CONFIG } from '../data/catalog';
+import { getAssetLqipStyle, getResponsiveSrcSet, INITIAL_STUDIO_CONFIG } from '../data/catalog';
 import { useParallaxVar } from '../hooks/useParallax';
 import { UI } from '../data/i18n';
 import { Language, ServiceCatalogItem, StudioConfig, VehicleClassId } from '../types';
@@ -158,10 +158,14 @@ export function ServiceDirections({
                     >
                       <img
                         src={svc.image}
+                        srcSet={getResponsiveSrcSet(svc.image)}
+                        sizes="(max-width: 1024px) 100vw, 58vw"
                         alt=""
                         decoding="async"
                         loading="lazy"
+                        fetchPriority="low"
                         referrerPolicy="no-referrer"
+                        style={getAssetLqipStyle(svc.image)}
                         className="motion-media h-full w-full object-cover object-center"
                       />
                     </div>
@@ -263,10 +267,13 @@ export function ServiceDirections({
               <div className="relative aspect-[16/9] w-full shrink-0 overflow-hidden bg-[#121214]">
                 <img
                   src={drawerService.image}
+                  srcSet={getResponsiveSrcSet(drawerService.image)}
+                  sizes="(max-width: 640px) 100vw, 576px"
                   alt={drawerService.title[language]}
                   loading="eager"
                   decoding="async"
                   referrerPolicy="no-referrer"
+                  style={getAssetLqipStyle(drawerService.image)}
                   onError={(e) => {
                     e.currentTarget.onerror = null;
                     const fallback = INITIAL_STUDIO_CONFIG.services.find(

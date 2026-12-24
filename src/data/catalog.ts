@@ -8,12 +8,32 @@ import ctaStudioFinaleImg from '../assets/images/cta_studio_finale_1797942899772
 import heroCenterCarImg from '../assets/images/hero_center_car_1798095630499.webp';
 import showcaseCeramicHydroImg from '../assets/images/showcase_ceramic_hydro_1797942896909.webp';
 import showcaseInteriorAlcantaraImg from '../assets/images/showcase_interior_alcantara_1797942898335.webp';
+import caseAfterMirrorSm from '../assets/images/sm/case_after_mirror_1798095654015.webp';
+import caseBeforeSwirlsSm from '../assets/images/sm/case_before_swirls_1798095632943.webp';
+import caseCeramicBeforeSm from '../assets/images/sm/case_ceramic_before_1798097257661.webp';
+import caseInteriorBeforeSm from '../assets/images/sm/case_interior_before_1798097257829.webp';
+import casePpfAfterSm from '../assets/images/sm/case_ppf_after_1798097259393.webp';
+import casePpfBeforeSm from '../assets/images/sm/case_ppf_before_1798097280899.webp';
+import ctaStudioFinaleSm from '../assets/images/sm/cta_studio_finale_1797942899772.webp';
+import heroCenterCarSm from '../assets/images/sm/hero_center_car_1798095630499.webp';
+import showcaseCeramicHydroSm from '../assets/images/sm/showcase_ceramic_hydro_1797942896909.webp';
+import showcaseInteriorAlcantaraSm from '../assets/images/sm/showcase_interior_alcantara_1797942898335.webp';
+import svcCeramicApplySm from '../assets/images/sm/svc_ceramic_apply_1798095633204.webp';
+import svcComplexPrepSm from '../assets/images/sm/svc_complex_prep_1798095654092.webp';
+import svcInteriorCleanSm from '../assets/images/sm/svc_interior_clean_1798095632396.webp';
+import svcPaintPolishSm from '../assets/images/sm/svc_paint_polish_1798095632743.webp';
+import svcPpfInstallSm from '../assets/images/sm/svc_ppf_install_1798095633027.webp';
+import svcWheelsGlassSm from '../assets/images/sm/svc_wheels_glass_1798095632835.webp';
 import svcCeramicApplyImg from '../assets/images/svc_ceramic_apply_1798095633204.webp';
 import svcComplexPrepImg from '../assets/images/svc_complex_prep_1798095654092.webp';
 import svcInteriorCleanImg from '../assets/images/svc_interior_clean_1798095632396.webp';
 import svcPaintPolishImg from '../assets/images/svc_paint_polish_1798095632743.webp';
 import svcPpfInstallImg from '../assets/images/svc_ppf_install_1798095633027.webp';
 import svcWheelsGlassImg from '../assets/images/svc_wheels_glass_1798095632835.webp';
+import caseAfterMirrorThumb from '../assets/images/thumb/case_after_mirror_1798095654015.webp';
+import casePpfAfterThumb from '../assets/images/thumb/case_ppf_after_1798097259393.webp';
+import showcaseCeramicHydroThumb from '../assets/images/thumb/showcase_ceramic_hydro_1797942896909.webp';
+import showcaseInteriorAlcantaraThumb from '../assets/images/thumb/showcase_interior_alcantara_1797942898335.webp';
 import {
   FaqItem,
   IntegrationLogEntry,
@@ -22,6 +42,7 @@ import {
   StudioConfig,
   VehicleLookupEntry,
 } from '../types';
+import { ASSET_LQIP } from './lqip';
 
 export const ASSETS = {
   hero: heroCenterCarImg,
@@ -41,6 +62,56 @@ export const ASSETS = {
   interiorAfter: showcaseInteriorAlcantaraImg,
   finale: ctaStudioFinaleImg,
 };
+
+interface AssetMeta {
+  sm: string;
+  smWidth: number;
+  lgWidth: number;
+  lqip: string;
+  thumb?: string;
+}
+
+const ASSET_META: Record<string, AssetMeta> = {
+  [heroCenterCarImg]: { sm: heroCenterCarSm, smWidth: 768, lgWidth: 1376, lqip: ASSET_LQIP.hero },
+  [svcPpfInstallImg]: { sm: svcPpfInstallSm, smWidth: 640, lgWidth: 1080, lqip: ASSET_LQIP.ppf },
+  [svcCeramicApplyImg]: { sm: svcCeramicApplySm, smWidth: 640, lgWidth: 1080, lqip: ASSET_LQIP.ceramic },
+  [svcPaintPolishImg]: { sm: svcPaintPolishSm, smWidth: 640, lgWidth: 1080, lqip: ASSET_LQIP.correction },
+  [svcInteriorCleanImg]: { sm: svcInteriorCleanSm, smWidth: 640, lgWidth: 1080, lqip: ASSET_LQIP.interior },
+  [svcComplexPrepImg]: { sm: svcComplexPrepSm, smWidth: 640, lgWidth: 1080, lqip: ASSET_LQIP.complex },
+  [svcWheelsGlassImg]: { sm: svcWheelsGlassSm, smWidth: 640, lgWidth: 1080, lqip: ASSET_LQIP.wheels },
+  [caseBeforeSwirlsImg]: { sm: caseBeforeSwirlsSm, smWidth: 640, lgWidth: 1080, lqip: ASSET_LQIP.beforeSwirls },
+  [caseAfterMirrorImg]: { sm: caseAfterMirrorSm, smWidth: 640, lgWidth: 1080, lqip: ASSET_LQIP.afterMirror, thumb: caseAfterMirrorThumb },
+  [casePpfBeforeImg]: { sm: casePpfBeforeSm, smWidth: 640, lgWidth: 1080, lqip: ASSET_LQIP.ppfBefore },
+  [casePpfAfterImg]: { sm: casePpfAfterSm, smWidth: 640, lgWidth: 1080, lqip: ASSET_LQIP.ppfAfter, thumb: casePpfAfterThumb },
+  [caseCeramicBeforeImg]: { sm: caseCeramicBeforeSm, smWidth: 640, lgWidth: 1080, lqip: ASSET_LQIP.ceramicBefore },
+  [showcaseCeramicHydroImg]: { sm: showcaseCeramicHydroSm, smWidth: 640, lgWidth: 1080, lqip: ASSET_LQIP.ceramicAfter, thumb: showcaseCeramicHydroThumb },
+  [caseInteriorBeforeImg]: { sm: caseInteriorBeforeSm, smWidth: 640, lgWidth: 1080, lqip: ASSET_LQIP.interiorBefore },
+  [showcaseInteriorAlcantaraImg]: { sm: showcaseInteriorAlcantaraSm, smWidth: 640, lgWidth: 1080, lqip: ASSET_LQIP.interiorAfter, thumb: showcaseInteriorAlcantaraThumb },
+  [ctaStudioFinaleImg]: { sm: ctaStudioFinaleSm, smWidth: 768, lgWidth: 1376, lqip: ASSET_LQIP.finale },
+};
+
+export function getResponsiveSrcSet(src: string | undefined): string | undefined {
+  if (!src) return undefined;
+  const meta = ASSET_META[src];
+  if (!meta) return undefined;
+  return `${meta.sm} ${meta.smWidth}w, ${src} ${meta.lgWidth}w`;
+}
+
+export function getCaseThumb(src: string | undefined): string | undefined {
+  if (!src) return undefined;
+  return ASSET_META[src]?.thumb ?? ASSET_META[src]?.sm ?? src;
+}
+
+export function getAssetLqipStyle(src: string | undefined): { backgroundImage: string; backgroundSize: string; backgroundPosition: string } | undefined {
+  if (!src) return undefined;
+  const lqip = ASSET_META[src]?.lqip;
+  if (!lqip) return undefined;
+  return {
+    backgroundImage: `url("${lqip}")`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+  };
+}
 
 export const DEFAULT_VEHICLE_LOOKUP: VehicleLookupEntry[] = [
   { id: 'v1', make: 'Volkswagen', model: 'Golf', generation: 'Mk7 / Mk8', bodyType: 'Hatchback', classId: 'S', active: true },

@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { ASSETS } from '../data/catalog';
+import { ASSETS, getAssetLqipStyle, getResponsiveSrcSet } from '../data/catalog';
 import { useParallaxVar } from '../hooks/useParallax';
 import { UI } from '../data/i18n';
 import { Language, StudioConfig } from '../types';
@@ -61,9 +61,12 @@ export function PositioningBand({ config, language }: PositioningBandProps) {
               >
                 <img
                   src={ASSETS.correction}
+                  srcSet={getResponsiveSrcSet(ASSETS.correction)}
+                  sizes="(max-width: 1024px) 100vw, 58vw"
                   alt={language === 'ru' ? 'Мастер выполняет коррекцию лакокрасочного покрытия' : language === 'pl' ? 'Detailer wykonuje korektę lakieru' : 'Detailer performing paint correction'}
                   decoding="async"
                   loading="lazy"
+                  style={getAssetLqipStyle(ASSETS.correction)}
                   className="motion-media h-full w-full object-cover object-[53%_center]"
                 />
               </div>

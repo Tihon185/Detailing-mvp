@@ -1,7 +1,7 @@
 import { ChevronRight } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useParallaxVar } from '../hooks/useParallax';
-import { ASSETS } from '../data/catalog';
+import { ASSETS, getAssetLqipStyle, getResponsiveSrcSet } from '../data/catalog';
 import { UI } from '../data/i18n';
 import { Language } from '../types';
 import { MotionReveal } from './MotionReveal';
@@ -95,9 +95,13 @@ export function RedProcessSlab({ language }: RedProcessSlabProps) {
                 <img
                   key={activeIndex}
                   src={STAGE_IMAGES[activeIndex] ?? ASSETS.complex}
+                  srcSet={getResponsiveSrcSet(STAGE_IMAGES[activeIndex] ?? ASSETS.complex)}
+                  sizes="(max-width: 1024px) 100vw, 66vw"
                   alt={activeStep.title}
                   decoding="async"
                   loading="lazy"
+                  fetchPriority="low"
+                  style={getAssetLqipStyle(STAGE_IMAGES[activeIndex] ?? ASSETS.complex)}
                   className="process-stage-image absolute inset-0 h-full w-full object-cover object-center"
                 />
               </div>

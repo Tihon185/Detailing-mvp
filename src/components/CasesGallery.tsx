@@ -1,6 +1,6 @@
 import { ArrowUpRight, ChevronLeft, ChevronRight, MoveHorizontal } from 'lucide-react';
 import { PointerEvent as ReactPointerEvent, useEffect, useMemo, useRef, useState } from 'react';
-import { PORTFOLIO_CASES } from '../data/catalog';
+import { getAssetLqipStyle, getCaseThumb, getResponsiveSrcSet, PORTFOLIO_CASES } from '../data/catalog';
 import { UI } from '../data/i18n';
 import { useParallaxVar } from '../hooks/useParallax';
 import { Language, ServiceGroupId, VehicleClassId } from '../types';
@@ -41,9 +41,20 @@ export function CasesGallery({ language, onPreloadService }: CasesGalleryProps) 
   const [activeCaseId, setActiveCaseId] = useState<string>(PORTFOLIO_CASES[0].id);
   const [preloadCases, setPreloadCases] = useState(false);
 
-  // Pre-warm all 4 Before/After pairs shortly before the section enters view
-  // so hero LCP has zero contention while case switching stays 0ms instant.
+  // Detect slow/metered connections so we don't flood them with 6 inactive full photos at once
   useEffect(() => {
+    const conn = (
+      navigator as Navigator & {
+        connection?: { saveData?: boolean; effectiveType?: string };
+      }
+    ).connection;
+    const isSlowConnection =
+      Boolean(conn?.saveData) ||
+      conn?.effectiveType === 'slow-2g' ||
+      conn?.effectiveType === '2g' ||
+      conn?.effectiveType === '3g';
+    if (isSlowConnection) return;
+
     const el = sectionRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') {
       setPreloadCases(true);
@@ -56,7 +67,7 @@ export function CasesGallery({ language, onPreloadService }: CasesGalleryProps) 
           observer.disconnect();
         }
       },
-      { rootMargin: '600px 0px' }
+      { rootMargin: '400px 0px' }
     );
     observer.observe(el);
     return () => observer.disconnect();
@@ -292,43 +303,57 @@ export function CasesGallery({ language, onPreloadService }: CasesGalleryProps) 
               }
               className="relative aspect-[16/10] w-full cursor-ew-resize select-none overflow-hidden bg-[#121214] touch-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1219]"
             >
-              {/* All 4 cases stay decoded in GPU memory; switching toggles opacity only */}
+              {/* All 4 cases keep an instant 0ms LQIP preview; inactive photos pre-warm on fast networks only */}
               {PORTFOLIO_CASES.map((item) => {
                 const active = item.id === featured.id;
+                const shouldLoadImg = active || preloadCases;
                 return (
                   <div
                     key={item.id}
                     aria-hidden={!active}
+                    style={getAssetLqipStyle(item.imageAfter)}
                     className={`pointer-events-none absolute inset-0 transition-opacity duration-200 ease-out ${
                       active ? 'opacity-100 z-[1]' : 'opacity-0 z-0'
                     }`}
                   >
-                    <img
-                      src={item.imageAfter}
-                      alt={active ? `${item.vehicle} — ${afterText}` : ''}
-                      draggable={false}
-                      decoding="async"
-                      loading={active || preloadCases ? 'eager' : 'lazy'}
-                      fetchPriority={active ? 'auto' : 'low'}
-                      referrerPolicy="no-referrer"
-                      className="case-parallax-image absolute inset-0 h-full w-full object-cover"
-                      style={{ transform: 'translate3d(0, calc(var(--p, 0) * -12px), 0) scale(1.045)' }}
-                    />
-                    {item.imageBefore && (
+                    {shouldLoadImg && (
+                      <img
+                        src={item.imageAfter}
+                        srcSet={getResponsiveSrcSet(item.imageAfter)}
+                        sizes="(max-width: 1024px) 100vw, 58vw"
+                        alt={active ? `${item.vehicle} — ${afterText}` : ''}
+                        draggable={false}
+                        decoding="async"
+                        loading={active ? 'eager' : 'lazy'}
+                        fetchPriority={active ? 'auto' : 'low'}
+                        referrerPolicy="no-referrer"
+                        className="case-parallax-image absolute inset-0 h-full w-full object-cover"
+                        style={{
+                          ...getAssetLqipStyle(item.imageAfter),
+                          transform: 'translate3d(0, calc(var(--p, 0) * -12px), 0) scale(1.045)',
+                        }}
+                      />
+                    )}
+                    {item.imageBefore && shouldLoadImg && (
                       <div
                         className="absolute inset-0 will-change-[clip-path]"
                         style={{ clipPath: 'inset(0 var(--split-inv, 50%) 0 0)' }}
                       >
                         <img
                           src={item.imageBefore}
+                          srcSet={getResponsiveSrcSet(item.imageBefore)}
+                          sizes="(max-width: 1024px) 100vw, 58vw"
                           alt=""
                           draggable={false}
                           decoding="async"
-                          loading={active || preloadCases ? 'eager' : 'lazy'}
+                          loading={active ? 'eager' : 'lazy'}
                           fetchPriority={active ? 'auto' : 'low'}
                           referrerPolicy="no-referrer"
                           className="case-parallax-image h-full w-full object-cover"
-                          style={{ transform: 'translate3d(0, calc(var(--p, 0) * -12px), 0) scale(1.045)' }}
+                          style={{
+                            ...getAssetLqipStyle(item.imageBefore),
+                            transform: 'translate3d(0, calc(var(--p, 0) * -12px), 0) scale(1.045)',
+                          }}
                         />
                       </div>
                     )}
@@ -425,11 +450,15 @@ export function CasesGallery({ language, onPreloadService }: CasesGalleryProps) 
                     className="group flex min-h-[92px] cursor-pointer items-center gap-3 border-b border-white/15 py-3 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FF1219]"
                   >
                     <img
-                      src={item.imageAfter}
+                      src={getCaseThumb(item.imageAfter)}
                       alt=""
+                      width={78}
+                      height={56}
                       decoding="async"
                       loading="lazy"
+                      fetchPriority="low"
                       referrerPolicy="no-referrer"
+                      style={getAssetLqipStyle(item.imageAfter)}
                       className="h-14 w-[78px] shrink-0 object-cover transition-transform duration-300 group-hover:scale-[1.03]"
                     />
                     <span className="min-w-0">

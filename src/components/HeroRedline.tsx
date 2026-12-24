@@ -1,6 +1,6 @@
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import { useRef } from 'react';
-import { ASSETS } from '../data/catalog';
+import { ASSETS, getAssetLqipStyle, getResponsiveSrcSet } from '../data/catalog';
 import { UI } from '../data/i18n';
 import { useHeroParallaxVar } from '../hooks/useParallax';
 import { Language, StudioConfig } from '../types';
@@ -33,11 +33,15 @@ export function HeroRedline({
       <div aria-hidden="true" className="absolute inset-0 z-0 overflow-hidden">
         <img
           src={ASSETS.finale}
+          srcSet={getResponsiveSrcSet(ASSETS.finale)}
+          sizes="100vw"
           alt=""
-          decoding="async"
+          loading="eager"
+          decoding="sync"
           fetchPriority="high"
           className="hero-visual-image absolute inset-0 h-full w-full object-cover object-[58%_center]"
           style={{
+            ...getAssetLqipStyle(ASSETS.finale),
             transform: 'translate3d(0, calc(var(--sy, 0) * 0.08px), 0) scale(calc(1.04 + var(--sy, 0) * 0.00012))',
           }}
         />

@@ -1,6 +1,6 @@
 import { Check, MessageCircle, Minus, Plus, Send } from 'lucide-react';
 import { FormEvent, useRef, useState } from 'react';
-import { ASSETS, FAQ_ITEMS } from '../data/catalog';
+import { ASSETS, FAQ_ITEMS, getAssetLqipStyle, getResponsiveSrcSet } from '../data/catalog';
 import { UI } from '../data/i18n';
 import { useParallaxVar } from '../hooks/useParallax';
 import { Language, Lead, StudioConfig } from '../types';
@@ -157,12 +157,16 @@ export function ProcessFaqSection({
       >
         <img
           src={ASSETS.finale}
+          srcSet={getResponsiveSrcSet(ASSETS.finale)}
+          sizes="100vw"
           alt="Detailed grand tourer parked inside TWins Detailing studio lighting bay"
           decoding="async"
           loading="lazy"
+          fetchPriority="low"
           referrerPolicy="no-referrer"
           className="pointer-events-none absolute inset-0 h-full w-full object-cover object-center opacity-28 will-change-transform"
           style={{
+            ...getAssetLqipStyle(ASSETS.finale),
             transform: 'translate3d(0, calc(var(--p, 0) * -75px), 0) scale(1.18)',
           }}
         />
