@@ -288,7 +288,8 @@ export function CasesGallery({ language, onPreloadService }: CasesGalleryProps) 
                       decoding="async"
                       loading="eager"
                       referrerPolicy="no-referrer"
-                      className="absolute inset-0 h-full w-full object-cover"
+                      className="case-parallax-image absolute inset-0 h-full w-full object-cover"
+                      style={{ transform: 'translate3d(0, calc(var(--p, 0) * -12px), 0) scale(1.045)' }}
                     />
                     {item.imageBefore && (
                       <div
@@ -302,7 +303,8 @@ export function CasesGallery({ language, onPreloadService }: CasesGalleryProps) 
                           decoding="async"
                           loading="eager"
                           referrerPolicy="no-referrer"
-                          className="h-full w-full object-cover"
+                          className="case-parallax-image h-full w-full object-cover"
+                          style={{ transform: 'translate3d(0, calc(var(--p, 0) * -12px), 0) scale(1.045)' }}
                         />
                       </div>
                     )}
