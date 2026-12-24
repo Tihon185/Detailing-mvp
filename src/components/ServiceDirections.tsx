@@ -81,6 +81,7 @@ export function ServiceDirections({
       <div
         aria-hidden="true"
         className="crimson-pool right-[-120px] top-24 h-[520px] w-[620px] opacity-60"
+        style={{ transform: 'translate3d(0, calc(var(--p, 0) * 22px), 0)' }}
       />
 
       <div className="relative z-10 mx-auto max-w-[1320px] px-5 sm:px-8 lg:px-12">
@@ -144,14 +145,19 @@ export function ServiceDirections({
                   className="service-editorial-row group relative grid w-full grid-cols-1 items-stretch border-b border-white/15 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#FF1219] lg:grid-cols-12"
                 >
                   <div className={"service-editorial-media relative min-h-[260px] overflow-hidden bg-[#121214] lg:col-span-7 lg:row-start-1 lg:min-h-[390px] " + (reverse ? 'lg:col-start-6' : 'lg:col-start-1')}>
-                    <img
-                      src={svc.image}
-                      alt=""
-                      decoding="async"
-                      loading="lazy"
-                      referrerPolicy="no-referrer"
-                      className="motion-media absolute inset-0 h-full w-full object-cover object-center"
-                    />
+                    <div
+                      className="service-parallax-layer absolute inset-[-26px] will-change-transform"
+                      style={{ transform: 'translate3d(0, calc(var(--p, 0) * -24px), 0) scale(1.08)' }}
+                    >
+                      <img
+                        src={svc.image}
+                        alt=""
+                        decoding="async"
+                        loading="lazy"
+                        referrerPolicy="no-referrer"
+                        className="motion-media h-full w-full object-cover object-center"
+                      />
+                    </div>
                     <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#060607]/65 via-transparent to-[#060607]/5" />
                     <span className="absolute bottom-5 left-5 font-mono text-[11px] font-semibold tracking-[0.16em] text-white/85 sm:bottom-7 sm:left-7">
                       {String(idx + 1).padStart(2, '0')} / {String(activeItems.length).padStart(2, '0')}
