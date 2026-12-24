@@ -626,3 +626,29 @@
     transition: none !important;
   }
 }
+
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-primary,
+  .btn-crimson,
+  .btn-secondary,
+  .btn-ghost {
+    transition: none !important;
+  }
+  .btn-primary:hover,
+  .btn-primary:active,
+  .btn-crimson:hover,
+  .btn-crimson:active,
+  .btn-secondary:hover,
+  .btn-secondary:active,
+  .btn-ghost:hover,
+  .btn-ghost:active {
+    transform: none !important;
+  }
+  .btn-primary::before,
+  .btn-crimson::before,
+  .btn-secondary::before,
+  .btn-ghost::before {
+    display: none !important;
+  }
+}
