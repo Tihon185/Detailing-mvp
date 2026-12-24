@@ -317,6 +317,10 @@ export default function App() {
           onViewServices={() => scrollToSection('services')}
         />
         <PositioningBand config={config} language={language} />
+        <CasesGallery
+          language={language}
+          onPreloadService={handlePreloadServiceById}
+        />
         <ServiceDirections
           config={config}
           language={language}
@@ -337,10 +341,6 @@ export default function App() {
           onCreateLead={handleCreateLead}
           onOpenAdmin={openAdminRoute}
           onOpenPrivacy={() => setPrivacyOpen(true)}
-        />
-        <CasesGallery
-          language={language}
-          onPreloadService={handlePreloadServiceById}
         />
         <ProcessFaqSection
           config={config}
