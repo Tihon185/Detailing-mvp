@@ -204,7 +204,7 @@ export function ServiceDirections({
             <button
               type="button"
               onClick={onOpenCalculator}
-              className="btn-crimson inline-flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-5 rounded-[2px] bg-[#F0161D] px-5 text-[10px] font-bold uppercase tracking-[0.1em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:w-auto"
+              className="btn-primary inline-flex min-h-[48px] w-full cursor-pointer items-center justify-between gap-5 rounded-[2px] bg-[#F0161D] px-5 text-[10px] font-bold uppercase tracking-[0.1em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white md:w-auto"
             >
               {ctaCardCopy.btn}
               <ArrowUpRight className="btn-arrow h-4 w-4" />
@@ -327,7 +327,7 @@ export function ServiceDirections({
                     setDrawerService(null);
                     onStartServiceInCalc(chosen);
                   }}
-                  className="btn-crimson inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FF1219] px-7 text-xs font-semibold uppercase tracking-[0.07em] text-white"
+                  className="btn-primary inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#FF1219] px-7 text-xs font-semibold uppercase tracking-[0.07em] text-white"
                 >
                   {t.addToCalc}
                   <ArrowUpRight className="btn-arrow h-4 w-4" />
