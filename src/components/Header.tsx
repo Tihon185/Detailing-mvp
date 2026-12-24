@@ -87,7 +87,7 @@ export function Header({
           <button
             type="button"
             onClick={() => go('calculator')}
-            className="btn-crimson hidden sm:inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-3 rounded-[2px] bg-[#F0161D] px-5 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+            className="btn-primary hidden sm:inline-flex min-h-[42px] cursor-pointer items-center justify-center gap-3 rounded-[2px] bg-[#F0161D] px-5 py-2 text-[10px] font-bold uppercase tracking-[0.12em] text-white whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             {t.cta}
             <ArrowUpRight className="btn-arrow h-3.5 w-3.5" />
@@ -124,7 +124,7 @@ export function Header({
             <button
               type="button"
               onClick={() => go('calculator')}
-              className="btn-crimson mt-2 inline-flex min-h-[46px] items-center justify-between gap-3 bg-[#F0161D] px-5 text-[10px] font-bold uppercase tracking-[0.12em] text-white"
+              className="btn-primary mt-2 inline-flex min-h-[46px] items-center justify-between gap-3 bg-[#F0161D] px-5 text-[10px] font-bold uppercase tracking-[0.12em] text-white"
             >
               {t.cta}
               <ArrowUpRight className="btn-arrow h-4 w-4" />
