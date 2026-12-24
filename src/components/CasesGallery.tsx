@@ -376,7 +376,7 @@ export function CasesGallery({ language, onPreloadService }: CasesGalleryProps) 
             <button
               type="button"
               onClick={() => onPreloadService(featured.serviceIdToPreload)}
-              className="btn-crimson mt-7 inline-flex min-h-[50px] cursor-pointer items-center gap-2.5 rounded-full bg-[#FF1219] px-7 text-xs font-semibold uppercase tracking-[0.08em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="btn-primary mt-7 inline-flex min-h-[50px] cursor-pointer items-center gap-2.5 rounded-full bg-[#FF1219] px-7 text-xs font-semibold uppercase tracking-[0.08em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
             >
               {t.ctaSimilar}
               <ArrowUpRight className="btn-arrow h-4 w-4" />
