@@ -84,7 +84,7 @@ export function HeroRedline({
                 <button
                   type="button"
                   onClick={onStartCalculator}
-                  className="btn-crimson inline-flex min-h-[52px] cursor-pointer items-center gap-5 rounded-[2px] bg-[#F0161D] px-6 text-[11px] font-bold uppercase tracking-[0.12em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                  className="btn-primary inline-flex min-h-[52px] cursor-pointer items-center gap-5 rounded-[2px] bg-[#F0161D] px-6 text-[11px] font-bold uppercase tracking-[0.12em] text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                 >
                   {t.ctaPrimary}
                   <ArrowUpRight className="btn-arrow h-4 w-4" />
